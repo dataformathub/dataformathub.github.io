@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DataFormatHub — Free Online JSON to CSV Converter</title>
+<meta name="description" content="Convert JSON to CSV instantly in your browser. Free, private JSON to CSV converter with nested JSON flattening, Excel-ready UTF-8 download, and practical guides." />
+<link rel="canonical" href="https://dataformathub.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DataFormatHub">
+<meta property="og:title" content="DataFormatHub — Free Online JSON to CSV Converter">
+<meta property="og:description" content="Fast, free and private. Your JSON never leaves your browser.">
+<meta property="og:url" content="https://dataformathub.github.io/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is my JSON data uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Everything runs inside your web browser, so your data is not uploaded to or stored on any server."}},
+{"@type":"Question","name":"Is this JSON to CSV converter free to use?","acceptedAnswer":{"@type":"Answer","text":"Yes, it is completely free with no sign-up required."}},
+{"@type":"Question","name":"Can it convert nested JSON?","acceptedAnswer":{"@type":"Answer","text":"Yes. Turn on Flatten nested objects and nested keys become columns such as address.city."}}]}
+</script>
+</head>
+<body>
+<header>
+<h1>DataFormatHub</h1>
+<p>Fast, Free &amp; Private JSON to CSV Converter — Runs 100% in Your Browser</p>
+</header>
+<nav class="top" aria-label="Site"><a href="index.html">Home</a><a href="guide.html">CSV Mistakes Guide</a><a href="json-to-csv-guide.html">JSON to CSV Guide</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+
+<main class="container">
+<section class="tool-card" aria-label="JSON to CSV Converter">
+<div class="grid">
+<div>
+<label for="jsonInput">JSON Input</label>
+<textarea id="jsonInput" placeholder='[{"name":"John Smith","role":"Analyst","city":"New York"},{"name":"Emma Brown","role":"Developer","city":"London"}]'></textarea>
+</div>
+<div>
+<label for="csvOutput">CSV Output</label>
+<textarea id="csvOutput" readonly placeholder="Converted CSV will appear here..."></textarea>
+</div>
+</div>
+<div class="opt"><label style="display:inline;font-weight:500"><input type="checkbox" id="flattenOpt">Flatten nested objects (address.city)</label></div>
+<input type="file" id="fileInput" accept=".json,.txt,application/json,text/plain" hidden>
+<div class="opt" style="font-weight:400;color:#64748b">Best for files up to about 20 MB. Larger files (up to 150 MB) can be slow, especially on phones, because everything is processed on your own device.</div>
+<div class="actions">
+<button class="btn-secondary" id="uploadBtn" type="button">Upload JSON file</button>
+<button class="btn-primary" id="convertBtn" type="button">Convert to CSV</button>
+<button class="btn-success" id="downloadBtn" type="button">Download CSV</button>
+<button class="btn-secondary" id="copyBtn" type="button">Copy CSV</button>
+<button class="btn-secondary" id="sampleBtn" type="button">Load Sample JSON</button>
+<button class="btn-secondary" id="clearBtn" type="button">Clear</button>
+</div>
+<div id="statusMsg" class="status" role="status" aria-live="polite"></div>
+</section>
+
+<div class="guide-buttons">
+<a class="guide-btn-1" href="guide.html">📘 Guide: Common CSV Mistakes in Excel →</a>
+<a class="guide-btn-2" href="json-to-csv-guide.html">📄 Guide: How to Convert JSON to CSV →</a>
+</div>
+<p style="margin:10px 0 18px;font-size:.92rem;"><a href="json-to-csv-benefits-story.html">Read Web Story: 3 Key Benefits of Converting JSON to CSV</a></p>
+
+<section class="info-section">
+<h2>1. Who Is DataFormatHub For?</h2>
+<p>DataFormatHub helps anyone working with structured data turn raw JSON into clean CSV tables without installing heavy software:</p>
+<ul>
+<li><strong>Developers &amp; QA Engineers:</strong> Quickly inspect JSON API responses in rows and columns.</li>
+<li><strong>Data Analysts &amp; Students:</strong> Prepare datasets for spreadsheets, charts, and assignments.</li>
+<li><strong>Business &amp; Operations Teams:</strong> Export product lists, orders, and customer records for bulk uploads or reporting.</li>
+</ul>
+</section>
+
+<section class="info-section">
+<h2>2. How to Use This Tool</h2>
+<ol>
+<li>Paste a JSON array of objects into the <strong>JSON Input</strong> box, click <strong>Upload JSON file</strong> to open a <code>.json</code> file, or click <strong>Load Sample JSON</strong>.</li>
+<li>If your JSON has objects inside objects, tick <strong>Flatten nested objects</strong>.</li>
+<li>Click <strong>Convert to CSV</strong> to generate comma-separated rows immediately.</li>
+<li>Click <strong>Download CSV</strong> to save <code>dataformat-hub.csv</code>, or <strong>Copy CSV</strong> to paste it straight into a spreadsheet.</li>
+</ol>
+<p>The downloaded file uses UTF-8 with a byte order mark, so accents and non-English characters open correctly in Excel.</p>
+</section>
+
+<section class="info-section">
+<h2>3. JSON vs CSV &amp; Where CSV Is Used</h2>
+<p><strong>JSON (JavaScript Object Notation)</strong> stores structured data using keys, braces, and brackets—ideal for apps and APIs, though harder for humans to scan as a table.</p>
+<p><strong>CSV (Comma-Separated Values)</strong> stores plain text rows separated by commas. Beyond <strong>Microsoft Excel</strong> and <strong>Google Sheets</strong>, CSV files are widely used for:</p>
+<ul>
+<li><strong>Databases, CRM &amp; E-Commerce Platforms:</strong> Bulk importing products, leads, or inventory records.</li>
+<li><strong>Data Analysis &amp; Programming:</strong> Reading tabular data in Python, SQL, or analytics tools.</li>
+<li><strong>Marketing &amp; Contact Lists:</strong> Uploading recipient lists for email or messaging tools.</li>
+<li><strong>Plain Text Inspection:</strong> Viewing lightweight records in any text editor.</li>
+</ul>
+</section>
+
+<section class="info-section">
+<h2>4. Benefits &amp; Privacy Notice</h2>
+<ul>
+<li><strong>100% Browser-Based Privacy:</strong> Your JSON and CSV data are processed locally in your browser and are not uploaded to our servers.</li>
+<li><strong>Mobile Friendly:</strong> Works on mobile browsers, tablets, and desktop screens. Everyday files convert in a moment; very large files depend on your device&#39;s memory.</li>
+<li><strong>Advertising &amp; Cookies:</strong> This site may show ads from third-party partners such as Google AdSense, which may use cookies. Your converter data is never shared with them. See our <a href="privacy.html">Privacy Policy</a>.</li>
+</ul>
+</section>
+
+<section class="info-section" id="faq">
+<h2>Frequently Asked Questions</h2>
+<p><strong>Is my JSON data uploaded to a server?</strong><br>No. Everything runs directly inside your web browser, so your JSON data is not uploaded to or stored on any external server.</p>
+<p><strong>Is this JSON to CSV converter free to use?</strong><br>Yes, it is completely free to use with no sign-up required.</p>
+<p><strong>Can it convert nested JSON?</strong><br>Yes. Tick <em>Flatten nested objects</em> and nested keys become columns such as <code>address.city</code>. Without it, nested values are kept as JSON text in one cell.</p>
+<p><strong>How large a file can I convert?</strong><br>Everything is processed in your browser, so the limit depends on your device. Files up to about 20 MB work comfortably on most devices. Files up to 150 MB are accepted but can be slow or fail on phones. Files above 150 MB are not supported.</p>
+<p><strong>How do I open the downloaded CSV file in Excel or Google Sheets?</strong><br>Open the <code>.csv</code> file directly in Google Sheets or Excel. If columns or special characters look off, check our <a href="guide.html">Common CSV Mistakes in Excel</a> guide.</p>
+</section>
+</main>
+
+<footer>
+<p><a href="about.html">About</a> | <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms</a> | <a href="contact.html">Contact</a></p>
+<p>&copy; <span id="year"></span> DataFormatHub. All rights reserved.</p>
+</footer>
+
+<script>
+document.getElementById("year").textContent=new Date().getFullYear();
+let loadedText=null,fullCsv="";
+const WARN_MB=20,MAX_MB=150,PREVIEW_CHARS=300000;
+const jsonInput=document.getElementById("jsonInput"),csvOutput=document.getElementById("csvOutput"),statusMsg=document.getElementById("statusMsg"),flattenOpt=document.getElementById("flattenOpt");
+function setStatus(t,e=false){statusMsg.textContent=t;statusMsg.className="status "+(e?"error":"ok");}
+function esc(v){if(v===null||v===undefined)return"";const s=typeof v==="object"?JSON.stringify(v):String(v);return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
+function flat(o,p="",out={}){for(const k of Object.keys(o)){const v=o[k],key=p?p+"."+k:k;if(v&&typeof v==="object"&&!Array.isArray(v))flat(v,key,out);else out[key]=v;}return out;}
+function jsonToCsv(data,doFlat){
+let rows=Array.isArray(data)?data:[data];
+if(!rows.length||typeof rows[0]!=="object"||rows[0]===null)throw new Error("Please provide a JSON object or an array of objects.");
+if(doFlat)rows=rows.map(r=>r&&typeof r==="object"&&!Array.isArray(r)?flat(r):r);
+const hs=new Set();
+rows.forEach(r=>{if(r&&typeof r==="object"&&!Array.isArray(r))Object.keys(r).forEach(k=>hs.add(k));});
+const headers=[...hs];
+if(!headers.length)throw new Error("No valid key-value pairs found in JSON.");
+const lines=[headers.map(esc).join(",")];
+rows.forEach(r=>lines.push(headers.map(h=>esc(r?r[h]:"")).join(",")));
+return lines.join("\n");}
+function showCsv(csv){
+fullCsv=csv;
+if(csv.length>PREVIEW_CHARS){csvOutput.value=csv.slice(0,PREVIEW_CHARS).split("\n").slice(0,-1).join("\n")+"\n... (preview only - use Download CSV for the full file)";}
+else csvOutput.value=csv;}
+document.getElementById("convertBtn").addEventListener("click",()=>{
+const raw=(loadedText!==null?loadedText:jsonInput.value).trim();
+if(!raw){setStatus("Please enter or upload JSON data first.",true);return;}
+setStatus("Converting...");
+setTimeout(()=>{
+try{showCsv(jsonToCsv(JSON.parse(raw),flattenOpt.checked));setStatus("Converted successfully!");}
+catch(err){fullCsv="";csvOutput.value="";setStatus("Invalid JSON: "+err.message+" Check for missing commas, quotes or brackets.",true);}
+},30);});
+document.getElementById("uploadBtn").addEventListener("click",()=>document.getElementById("fileInput").click());
+document.getElementById("fileInput").addEventListener("change",e=>{
+const f=e.target.files[0];
+if(!f)return;
+const mb=f.size/1048576;
+if(mb>MAX_MB){setStatus("File is "+mb.toFixed(1)+" MB. Files above "+MAX_MB+" MB are too large to process in the browser.",true);e.target.value="";return;}
+setStatus("Reading "+f.name+"...");
+const reader=new FileReader();
+reader.onload=()=>{
+const text=String(reader.result).replace(/^\uFEFF/,"");
+fullCsv="";csvOutput.value="";
+if(f.size<=1048576){loadedText=null;jsonInput.value=text;jsonInput.placeholder="";}
+else{loadedText=text;jsonInput.value="";jsonInput.placeholder="File loaded: "+f.name+" ("+mb.toFixed(1)+" MB). Click Convert to CSV.";}
+setStatus("Loaded "+f.name+" ("+mb.toFixed(1)+" MB). Click 'Convert to CSV'."+(mb>WARN_MB?" This is a large file, so conversion may take a while.":""));
+e.target.value="";};
+reader.onerror=()=>setStatus("Could not read the file.",true);
+reader.readAsText(f);});
+jsonInput.addEventListener("input",()=>{loadedText=null;});
+document.getElementById("downloadBtn").addEventListener("click",()=>{
+const csv=fullCsv||csvOutput.value;
+if(!csv.trim()){setStatus("Nothing to download. Convert JSON to CSV first.",true);return;}
+const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8;"});
+const url=URL.createObjectURL(blob),a=document.createElement("a");
+a.href=url;a.download="dataformat-hub.csv";document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);
+setStatus("Downloaded dataformat-hub.csv");});
+document.getElementById("copyBtn").addEventListener("click",async()=>{
+const csv=fullCsv||csvOutput.value;
+if(!csv.trim()){setStatus("Nothing to copy. Convert JSON to CSV first.",true);return;}
+try{await navigator.clipboard.writeText(csv);setStatus("CSV copied to clipboard.");}catch(e){setStatus("Could not copy automatically. For large results use Download CSV instead.",true);}});
+document.getElementById("sampleBtn").addEventListener("click",()=>{
+const s=[{id:"ORD-001",customer:{name:"John Smith",city:"New York"},items:3,total:149.9},
+{id:"ORD-002",customer:{name:"Emma Brown",city:"London"},items:1,total:39.5},
+{id:"ORD-003",customer:{name:"Liam Wilson",city:"Sydney"},items:5,total:212}];
+loadedText=null;fullCsv="";jsonInput.placeholder="";jsonInput.value=JSON.stringify(s,null,2);csvOutput.value="";flattenOpt.checked=true;
+setStatus("Sample JSON loaded. Click 'Convert to CSV'.");});
+document.getElementById("clearBtn").addEventListener("click",()=>{loadedText=null;fullCsv="";jsonInput.placeholder="";jsonInput.value="";csvOutput.value="";statusMsg.textContent="";});
+</script>
+</body>
+</html>
