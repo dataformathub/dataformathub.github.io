@@ -1,124 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Common Mistakes When Opening CSV Files in Excel — DataFormatHub</title>
-  <meta name="description" content="Learn how to fix common CSV issues in Excel such as all data appearing in one column, leading zeros disappearing, and broken special characters." />
-  <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.65;
-      color: #1f2937;
-      background-color: #f9fafb;
-      margin: 0;
-      padding: 0;
-    }
-    .container {
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 24px 16px 48px;
-    }
-    header {
-      background: #111827;
-      color: #ffffff;
-      padding: 20px 16px;
-      text-align: center;
-    }
-    header a {
-      color: #93c5fd;
-      text-decoration: none;
-      font-size: 14px;
-    }
-    .card {
-      background: #ffffff;
-      border: 1px solid #e5e7eb;
-      border-radius: 10px;
-      padding: 22px;
-      margin-top: 20px;
-    }
-    h1 {
-      font-size: 24px;
-      margin: 8px 0 0;
-    }
-    h2 {
-      font-size: 19px;
-      color: #111827;
-      margin-top: 0;
-    }
-    .cta-box {
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      border-radius: 10px;
-      padding: 20px;
-      margin-top: 24px;
-      text-align: center;
-    }
-    .btn {
-      display: inline-block;
-      background: #2563eb;
-      color: #ffffff;
-      padding: 12px 20px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 600;
-      margin-top: 8px;
-    }
-    footer {
-      text-align: center;
-      font-size: 13px;
-      color: #6b7280;
-      margin-top: 32px;
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Common CSV Mistakes in Excel — DataFormatHub</title>
+<meta name="description" content="Common CSV problems in Excel: lost leading zeros, rounded numbers, broken Gujarati/Hindi text, wrong delimiters, and how to fix each one." />
+<link rel="canonical" href="https://dataformathub.github.io/guide.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="DataFormatHub"><meta property="og:title" content="Common CSV Mistakes in Excel — DataFormatHub"><meta property="og:description" content="Common CSV problems in Excel: lost leading zeros, rounded numbers, broken Gujarati/Hindi text, wrong delimiters, and how to fix each one."><meta property="og:url" content="https://dataformathub.github.io/guide.html">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<header><h1><a href="index.html">DataFormatHub</a></h1><p>Free &amp; Private Data Tools — Runs 100% in Your Browser</p></header>
+<nav class="top" aria-label="Site"><a href="index.html">Home</a><a href="csv-to-json.html">CSV to JSON</a><a href="guide.html">CSV Mistakes Guide</a><a href="json-to-csv-guide.html">JSON to CSV Guide</a><a href="faq.html">FAQ</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+<main class="container">
+<section class="info-section"><h2>Common CSV Mistakes in Excel (and How to Fix Them)</h2><p><em>Last updated: December 3, 2026</em></p><p>A CSV file is plain text: values separated by commas, one row per line. It stores no colors, formulas or multiple sheets, and programs read it slightly differently. Most &quot;broken CSV&quot; problems happen because Excel guesses the type of each value when you simply double-click the file. These are the common ones.</p></section>
+<section class="info-section"><h2>1. Leading zeros disappear</h2><p>Values like 007 or 0123 become 7 or 123 because Excel treats them as numbers.</p><p><strong>Fix:</strong> import the file instead of double-clicking it. In recent Excel versions use Data &gt; From Text/CSV and set that column to Text. In Google Sheets use File &gt; Import and turn off the option that converts text to numbers, dates and formulas.</p></section>
+<section class="info-section"><h2>2. Long numbers are rounded or shown like 1.23E+15</h2><p>Excel keeps only 15 significant digits, so longer numbers (card, ID or tracking numbers) are rounded, and long ones may display in scientific notation.</p><p><strong>Fix:</strong> import that column as Text so every digit is kept.</p></section>
+<section class="info-section"><h2>3. Text turns into dates</h2><p>Excel may change values such as 1-2 or 3/4 into dates.</p><p><strong>Fix:</strong> import the column as Text.</p></section>
+<section class="info-section"><h2>4. Gujarati, Hindi or other text looks broken</h2><p>If the file encoding is not what the program expects, non-English text shows as strange symbols.</p><p><strong>Fix:</strong> use UTF-8. Excel can read UTF-8 CSV files that start with a byte order mark (BOM), and the Download CSV button on our <a href="index.html">JSON to CSV tool</a> adds one. When saving from Excel, choose <em>CSV UTF-8 (Comma delimited)</em>.</p></section>
+<section class="info-section"><h2>5. Everything lands in one column</h2><p>Some regional settings use a semicolon instead of a comma as the separator, so Excel may not split the file correctly.</p><p><strong>Fix:</strong> import with Data &gt; From Text/CSV and choose the delimiter, or use Data &gt; Text to Columns. Our <a href="csv-to-json.html">CSV to JSON tool</a> can detect comma, semicolon, tab and pipe delimiters.</p></section>
+<section class="info-section"><h2>6. Commas, quotes or line breaks inside a value</h2><p>A value that contains a comma, a double quote or a line break must be wrapped in double quotes, and each double quote inside it must be doubled.</p><p>Example: <code>He said &quot;OK&quot;, then left</code> is written as <code>&quot;He said &quot;&quot;OK&quot;&quot;, then left&quot;</code>. Both of our tools follow this rule.</p></section>
+<section class="info-section"><h2>7. Saving again loses things</h2><p>Saving a CSV from Excel keeps only the active sheet and plain values. Formulas and formatting are lost, and zeros that were already dropped do not come back.</p><p><strong>Tip:</strong> keep your original .xlsx file as well.</p></section>
+<section class="info-section"><h2>Quick checklist</h2><p>Import instead of double-clicking, set ID/phone/ZIP columns to Text, use UTF-8, check the delimiter, and keep the original file. To move data between formats, try the <a href="index.html">JSON to CSV</a> or <a href="csv-to-json.html">CSV to JSON</a> tool.</p></section>
 
-  <header>
-    <a href="index.html">← Back to DataFormatHub JSON to CSV Converter</a>
-    <h1>Common Mistakes When Opening CSV Files in Excel</h1>
-  </header>
-
-  <div class="container">
-    <div class="card">
-      <h2>1. All Data Appears in a Single Column</h2>
-      <p><strong>Why it happens:</strong> Some regions use a semicolon (<code>;</code>) instead of a comma (<code>,</code>) as the default list separator in Excel.</p>
-      <p><strong>How to fix it:</strong> Open a blank workbook in Excel, go to <strong>Data → From Text/CSV</strong>, select your file, and choose <strong>Comma</strong> as the delimiter before clicking Load.</p>
-    </div>
-
-    <div class="card">
-      <h2>2. Leading Zeros Disappear (e.g., 00123 becomes 123)</h2>
-      <p><strong>Why it happens:</strong> When you double-click a CSV file directly, Excel automatically treats numeric strings like zip codes, phone numbers, or IDs as plain numbers and removes leading zeros.</p>
-      <p><strong>How to fix it:</strong> Use <strong>Data → From Text/CSV</strong> instead of double-clicking the file, and set that column's data type to <strong>Text</strong> during import.</p>
-    </div>
-
-    <div class="card">
-      <h2>3. Special Characters or Accents Look Broken</h2>
-      <p><strong>Why it happens:</strong> Older versions of Excel sometimes open UTF-8 CSV files using the wrong character encoding, turning symbols or non-English letters into strange characters.</p>
-      <p><strong>How to fix it:</strong> Import the CSV through <strong>Data → From Text/CSV</strong> and select <strong>65001: Unicode (UTF-8)</strong> as the File Origin.</p>
-    </div>
-
-    <div class="card">
-      <h2>4. Long Numbers Turn into Scientific Notation (1.23E+11)</h2>
-      <p><strong>Why it happens:</strong> Numbers with more than 11 digits (such as tracking numbers or order IDs) are automatically formatted in scientific notation by Excel.</p>
-      <p><strong>How to fix it:</strong> Import the column as <strong>Text</strong> via the Text Import Wizard so Excel keeps every digit intact.</p>
-    </div>
-
-    <div class="cta-box">
-      <h2>Need to Convert JSON Data into a Clean CSV File?</h2>
-      <p>Convert raw JSON arrays into ready-to-use CSV files directly in your browser without uploading data to any server.</p>
-      <a class="btn" href="index.html">Open Free JSON to CSV Converter</a>
-      <p style="margin-top: 14px; font-size: 14px;">
-  <a href="https://dataformathub.github.io/json-to-csv-benefits-story.html">
-    3 Key Benefits of Converting JSON to CSV (Web Story)
-  </a>
-</p>
-    </div>
-
-    <footer>
-      <p>© 2026 DataFormatHub — Free Browser-Based Data Utilities</p>
-    </footer>
-  </div>
+<section class="info-section"><h2>Questions or corrections?</h2><p>Found a mistake or have a question? Email <a href="mailto:dataformathub.contact@gmail.com">dataformathub.contact@gmail.com</a>. We aim to reply within a few business days.</p></section>
+</main>
+<footer><p><a href="about.html">About</a> | <a href="faq.html">FAQ</a> | <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms</a> | <a href="contact.html">Contact</a></p><p>&copy; <span id="year"></span> DataFormatHub. All rights reserved.</p></footer>
+<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
 
 </body>
-                                                                                                                             </html>
+</html>

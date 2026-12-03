@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Free Online CSV to JSON Converter — DataFormatHub</title>
+<meta name="description" content="Convert CSV to JSON in your browser. Auto-detects comma, semicolon, tab and pipe delimiters, handles quoted values and UTF-8 text. Free and private." />
+<link rel="canonical" href="https://dataformathub.github.io/csv-to-json.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="DataFormatHub"><meta property="og:title" content="Free Online CSV to JSON Converter — DataFormatHub"><meta property="og:description" content="Fast, free and private. Your CSV never leaves your browser."><meta property="og:url" content="https://dataformathub.github.io/csv-to-json.html">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1><a href="index.html">DataFormatHub</a></h1><p>Free &amp; Private Data Tools — Runs 100% in Your Browser</p></header>
+<nav class="top" aria-label="Site"><a href="index.html">Home</a><a href="csv-to-json.html">CSV to JSON</a><a href="guide.html">CSV Mistakes Guide</a><a href="json-to-csv-guide.html">JSON to CSV Guide</a><a href="faq.html">FAQ</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+<main class="container">
+<section class="tool-card" aria-label="CSV to JSON Converter">
+<h2 style="font-size:1.2rem;margin-bottom:12px">CSV to JSON Converter</h2>
+<div class="grid">
+<div><label for="csvInput">CSV Input</label><textarea id="csvInput" placeholder="id,name,city&#10;1,John Smith,New York&#10;2,Emma Brown,London"></textarea></div>
+<div><label for="jsonOutput">JSON Output</label><textarea id="jsonOutput" readonly placeholder="Converted JSON will appear here..."></textarea></div>
+</div>
+<div class="opt"><label style="display:inline;font-weight:500">Delimiter: <select id="delim"><option value="auto">Auto-detect</option><option value=",">Comma (,)</option><option value=";">Semicolon (;)</option><option value="&#9;">Tab</option><option value="|">Pipe (|)</option></select></label></div>
+<div class="opt"><label style="display:inline;font-weight:500"><input type="checkbox" id="hdr" checked>First row contains column names</label></div>
+<div class="opt"><label style="display:inline;font-weight:500"><input type="checkbox" id="types">Convert numbers and true/false (otherwise everything stays text)</label></div>
+<div class="opt"><label style="display:inline;font-weight:500"><input type="checkbox" id="unflat">Rebuild nested objects (address.city becomes address: {city})</label></div>
+<input type="file" id="fileInput" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden>
+<div class="opt" style="font-weight:400;color:#64748b">Best for files up to about 20 MB. Larger files (up to 150 MB) can be slow, especially on phones, because everything is processed on your own device.</div>
+<div class="actions">
+<button class="btn-secondary" id="uploadBtn" type="button">Upload CSV file</button>
+<button class="btn-primary" id="convertBtn" type="button">Convert to JSON</button>
+<button class="btn-success" id="downloadBtn" type="button">Download JSON</button>
+<button class="btn-secondary" id="copyBtn" type="button">Copy JSON</button>
+<button class="btn-secondary" id="sampleBtn" type="button">Load Sample CSV</button>
+<button class="btn-secondary" id="clearBtn" type="button">Clear</button>
+</div>
+<div id="statusMsg" class="status" role="status" aria-live="polite"></div>
+</section>
+<section class="info-section"><h2>How to use</h2><p>1. Paste CSV text, or click <strong>Upload CSV file</strong>.<br>2. Check the delimiter and options.<br>3. Click <strong>Convert to JSON</strong>.<br>4. Click <strong>Download JSON</strong> or <strong>Copy JSON</strong>.</p></section>
+<section class="info-section"><h2>What this tool does</h2><p>&bull; Reads CSV with quoted values, including commas, double quotes and line breaks inside quotes.<br>&bull; Produces an array of objects: one object per row, using the first row as keys (or column_1, column_2 ... if you turn the header option off).<br>&bull; Keeps every value as text exactly as written, unless you turn on number conversion.<br>&bull; Skips completely empty lines. Duplicate or empty column names are renamed (for example name_2, column_3).</p></section>
+<section class="info-section"><h2>What it does not do</h2><p>&bull; It does not open Excel files (.xlsx, .xls). Save the sheet as CSV first.<br>&bull; It expects UTF-8 text. Files saved in an older encoding may show broken characters; re-save them as UTF-8.<br>&bull; With number conversion on, <code>1.50</code> becomes <code>1.5</code>, and numbers longer than 15 digits stay as text. Values like <code>007</code> also stay as text.<br>&bull; Empty cells become empty text (<code>&quot;&quot;</code>), not null.<br>&bull; Rebuilding nested objects only handles headers with dots, such as <code>address.city</code>. Arrays are not rebuilt.<br>&bull; If a row has more or fewer values than the header, missing values are left empty, extra values are saved as column_N, and the tool tells you how many rows were uneven.<br>&bull; File size depends on your device: about 20 MB is comfortable, up to 150 MB is accepted but may fail on phones, and larger files are not supported.</p></section>
+<section class="info-section"><h2>Privacy</h2><p>Your CSV is processed in your browser and is not uploaded to our servers. See the <a href="privacy.html">Privacy Policy</a>. Need the other direction? Use the <a href="index.html">JSON to CSV converter</a>. Having trouble opening CSV in Excel? Read the <a href="guide.html">CSV mistakes guide</a>.</p></section>
+
+<section class="info-section"><h2>Questions or corrections?</h2><p>Found a mistake or have a question? Email <a href="mailto:dataformathub.contact@gmail.com">dataformathub.contact@gmail.com</a>. We aim to reply within a few business days.</p></section>
+</main>
+<footer><p><a href="about.html">About</a> | <a href="faq.html">FAQ</a> | <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms</a> | <a href="contact.html">Contact</a></p><p>&copy; <span id="year"></span> DataFormatHub. All rights reserved.</p></footer>
+<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+<script>
+let loaded=null,fullJson="";
+const WARN_MB=20,MAX_MB=150,PREVIEW=300000;
+const $=id=>document.getElementById(id);
+const csvIn=$("csvInput"),jsonOut=$("jsonOutput"),st=$("statusMsg");
+function setStatus(t,e=false){st.textContent=t;st.className="status "+(e?"error":"ok");}
+function detect(t){const first=t.split(/\r?\n/)[0]||"";let best=",",n=0;for(const d of [",",";","\t","|"]){const c=first.split(d).length-1;if(c>n){n=c;best=d;}}return best;}
+function parseCsv(t,d){const rows=[];let row=[],f="",q=false;
+for(let i=0;i<t.length;i++){const c=t[i];
+if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++;}else q=false;}else f+=c;}
+else if(c==='"'&&f===""){q=true;}
+else if(c===d){row.push(f);f="";}
+else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;row.push(f);rows.push(row);row=[];f="";}
+else f+=c;}
+if(q)throw new Error("A quoted value is not closed (a closing double quote is missing).");
+if(f!==""||row.length){row.push(f);rows.push(row);}
+return rows;}
+function cast(v){if(v==="true")return true;if(v==="false")return false;
+if(/^-?(0|[1-9]\d*)(\.\d+)?$/.test(v)&&v.replace(/[-.]/g,"").length<=15)return Number(v);return v;}
+function setVal(o,k,v,un){
+if(un&&k.indexOf(".")>0){const p=k.split(".");if(p.every(x=>x!=="")){let c=o;
+for(let i=0;i<p.length-1;i++){if(c[p[i]]===undefined)c[p[i]]=Object.create(null);
+else if(typeof c[p[i]]!=="object"||c[p[i]]===null){o[k]=v;return;}c=c[p[i]];}
+const l=p[p.length-1];if(c[l]!==undefined){o[k]=v;return;}c[l]=v;return;}}
+o[k]=v;}
+function convert(t,opt){
+t=t.replace(/^\uFEFF/,"");
+const d=opt.delim==="auto"?detect(t):opt.delim;
+const rows=parseCsv(t,d).filter(r=>!(r.length===1&&r[0]===""));
+if(!rows.length)throw new Error("No data found.");
+let head,body;
+if(opt.hdr){head=rows[0].map(h=>h.trim());body=rows.slice(1);}else{head=rows[0].map((_,i)=>"column_"+(i+1));body=rows;}
+const seen=Object.create(null);
+head=head.map((h,i)=>{let k=h||"column_"+(i+1);if(seen[k]){let j=2;while(seen[k+"_"+j])j++;k=k+"_"+j;}seen[k]=1;return k;});
+let uneven=0;
+const out=body.map(r=>{if(r.length!==head.length)uneven++;const o=Object.create(null);
+for(let i=0;i<Math.max(r.length,head.length);i++){const k=i<head.length?head[i]:"column_"+(i+1);const v=i<r.length?r[i]:"";setVal(o,k,opt.types?cast(v):v,opt.unflat);}
+return o;});
+return{out,uneven,d,cols:head.length};}
+function showJson(s){fullJson=s;
+if(s.length>PREVIEW)jsonOut.value=s.slice(0,PREVIEW).split("\n").slice(0,-1).join("\n")+"\n... (preview only - use Download JSON for the full file)";
+else jsonOut.value=s;}
+const DN={",":"comma",";":"semicolon","\t":"tab","|":"pipe"};
+$("convertBtn").addEventListener("click",()=>{
+const raw=(loaded!==null?loaded:csvIn.value);
+if(!raw.trim()){setStatus("Please enter or upload CSV data first.",true);return;}
+setStatus("Converting...");
+setTimeout(()=>{try{
+const r=convert(raw,{delim:$("delim").value,hdr:$("hdr").checked,types:$("types").checked,unflat:$("unflat").checked});
+showJson(JSON.stringify(r.out,null,2));
+setStatus("Converted "+r.out.length+" rows, "+r.cols+" columns (delimiter: "+DN[r.d]+")."+(r.uneven?" Warning: "+r.uneven+" rows had a different number of values than the header; missing values were left empty and extra values were saved as column_N.":""));
+}catch(e){fullJson="";jsonOut.value="";setStatus("Could not convert: "+e.message,true);}},30);});
+$("uploadBtn").addEventListener("click",()=>$("fileInput").click());
+$("fileInput").addEventListener("change",e=>{
+const f=e.target.files[0];if(!f)return;
+const mb=f.size/1048576;
+if(mb>MAX_MB){setStatus("File is "+mb.toFixed(1)+" MB. Files above "+MAX_MB+" MB are too large to process in the browser.",true);e.target.value="";return;}
+setStatus("Reading "+f.name+"...");
+const rd=new FileReader();
+rd.onload=()=>{const text=String(rd.result).replace(/^\uFEFF/,"");fullJson="";jsonOut.value="";
+if(f.size<=1048576){loaded=null;csvIn.value=text;csvIn.placeholder="";}
+else{loaded=text;csvIn.value="";csvIn.placeholder="File loaded: "+f.name+" ("+mb.toFixed(1)+" MB). Click Convert to JSON.";}
+setStatus("Loaded "+f.name+" ("+mb.toFixed(1)+" MB). Click 'Convert to JSON'."+(mb>WARN_MB?" This is a large file, so conversion may take a while.":""));
+e.target.value="";};
+rd.onerror=()=>setStatus("Could not read the file.",true);
+rd.readAsText(f);});
+csvIn.addEventListener("input",()=>{loaded=null;});
+$("downloadBtn").addEventListener("click",()=>{
+const s=fullJson||jsonOut.value;
+if(!s.trim()){setStatus("Nothing to download. Convert CSV to JSON first.",true);return;}
+const b=new Blob([s],{type:"application/json;charset=utf-8;"});
+const u=URL.createObjectURL(b),a=document.createElement("a");
+a.href=u;a.download="csv-to-json.json";document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(u);
+setStatus("Downloaded csv-to-json.json");});
+$("copyBtn").addEventListener("click",async()=>{
+const s=fullJson||jsonOut.value;
+if(!s.trim()){setStatus("Nothing to copy. Convert CSV to JSON first.",true);return;}
+try{await navigator.clipboard.writeText(s);setStatus("JSON copied to clipboard.");}catch(e){setStatus("Could not copy automatically. For large results use Download JSON instead.",true);}});
+$("sampleBtn").addEventListener("click",()=>{loaded=null;fullJson="";csvIn.placeholder="";
+csvIn.value='id,name,city,total,notes\n1,John Smith,New York,149.9,"Gift, wrap please"\n2,Emma Brown,London,39.5,"She said ""OK"""\n3,Liam Wilson,Sydney,212,';
+jsonOut.value="";setStatus("Sample CSV loaded. Click 'Convert to JSON'.");});
+$("clearBtn").addEventListener("click",()=>{loaded=null;fullJson="";csvIn.placeholder="";csvIn.value="";jsonOut.value="";st.textContent="";});
+</script>
+</body>
+</html>
