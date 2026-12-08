@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remove Duplicate Rows Online – Free Tool | DataFormatHub</title>
+<meta name="description" content="Paste rows from Excel, Google Sheets or a CSV file and remove duplicate rows in your browser. Free, no sign-up, and your data stays on your device.">
+<style>
+  :root {
+    --sheet: #F4F6FA;
+    --grid: #E7EBF2;
+    --ink: #172033;
+    --slate: #55627A;
+    --accent: #2F44D4;
+    --mark: #FFE28A;
+    --paper: #FFFFFF;
+    --line: #CBD3E1;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background-color: var(--sheet);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 32px 32px;
+    color: var(--ink);
+    font: 1rem/1.6 var(--sans);
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 18px 48px; }
+  .site { padding: 20px 0 8px; font-weight: 700; }
+  .site a { color: var(--ink); text-decoration: none; }
+  .site a:hover { text-decoration: underline; }
+
+  /* The one memorable element: the headline and its removed copy */
+  .hero { padding: 28px 0 24px; }
+  .hero h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: clamp(2.1rem, 8vw, 3.4rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 .line { display: block; }
+  .hero h1 .ghost {
+    display: inline-block;
+    margin-top: 6px;
+    background: var(--mark);
+    color: var(--slate);
+    text-decoration: line-through;
+    text-decoration-thickness: 3px;
+    text-decoration-color: var(--ink);
+  }
+  .hero p { margin: 18px 0 0; max-width: 56ch; color: var(--slate); font-size: 1.1rem; }
+
+  .panel {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--ink);
+    border-radius: 6px;
+    padding: 20px 18px;
+    margin-bottom: 20px;
+  }
+  .panel h2 { margin: 0 0 10px; font-family: var(--serif); font-size: 1.5rem; line-height: 1.2; }
+  .panel h3 { margin: 22px 0 6px; font-size: 1.05rem; }
+
+  label.field { display: block; font-weight: 600; margin-bottom: 6px; }
+  textarea {
+    display: block;
+    width: 100%;
+    min-height: 190px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #FCFDFE;
+    color: var(--ink);
+    font: 0.9rem/1.5 var(--mono);
+    white-space: pre;
+    overflow: auto;
+    resize: vertical;
+  }
+  textarea[readonly] { background: #F4F6FA; }
+
+  .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .btn {
+    min-height: 46px;
+    padding: 0 18px;
+    border-radius: 6px;
+    border: 1px solid var(--ink);
+    font: 600 1rem var(--sans);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .btn-main { background: var(--ink); color: #fff; }
+  .btn-main:hover { background: #26324d; }
+  .btn-quiet { background: var(--paper); color: var(--ink); border-color: var(--line); }
+  .btn-quiet:hover { border-color: var(--ink); }
+  input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  input[type="file"]:focus-visible + label.btn { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  fieldset { margin: 16px 0 0; padding: 0; border: 0; }
+  legend { padding: 0; font-weight: 600; }
+  .opt { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+  .opt input { width: 20px; height: 20px; accent-color: var(--ink); }
+
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  #status { margin: 14px 0 0; font-weight: 600; min-height: 1.6em; }
+  #status.error { color: #A12A1B; }
+
+  .stats { margin: 0 0 14px; font-size: 1.15rem; font-weight: 700; }
+  .stats span { background: var(--mark); padding: 1px 6px; border-radius: 3px; }
+
+  .changes { list-style: none; margin: 10px 0 0; padding: 0; border: 1px solid var(--line); border-radius: 6px; max-height: 340px; overflow: auto; }
+  .changes li { display: grid; grid-template-columns: 3.2rem 1fr; gap: 8px; padding: 6px 10px; border-bottom: 1px solid var(--grid); font: 0.88rem/1.5 var(--mono); }
+  .changes li:last-child { border-bottom: 0; }
+  .changes .n { color: var(--slate); text-align: right; }
+  .changes .t { overflow-wrap: anywhere; }
+  .changes li.dup { background: var(--mark); }
+  .changes li.dup .txt { text-decoration: line-through; text-decoration-color: var(--ink); }
+  .changes .tag { display: block; font: 0.8rem var(--sans); color: var(--ink); font-weight: 600; }
+  .changes li.empty { color: var(--slate); }
+  .note { color: var(--slate); font-size: 0.92rem; margin: 8px 0 0; }
+
+  .help { border-left: 4px solid var(--accent); }
+  .help p { margin: 0 0 14px; }
+
+  ol.steps { margin: 0; padding-left: 1.3rem; }
+  ol.steps li { margin-bottom: 6px; }
+  details { border-top: 1px solid var(--grid); padding: 12px 0; }
+  details:last-of-type { border-bottom: 1px solid var(--grid); }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { margin: 8px 0 0; color: var(--slate); max-width: 62ch; }
+  .foot { color: var(--slate); font-size: 0.92rem; padding-top: 4px; }
+
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site"><a href="/">DataFormatHub</a></header>
+
+  <section class="hero">
+    <h1>
+      <span class="line">Remove duplicate rows</span>
+      <span class="ghost" aria-hidden="true">Remove duplicate rows</span>
+    </h1>
+    <p>Paste rows from Excel, Google Sheets or a CSV file. Get a clean list back in one click.</p>
+  </section>
+
+  <main>
+    <section class="panel" aria-labelledby="tool-title">
+      <h2 id="tool-title">Your rows</h2>
+
+      <label class="field" for="input">Paste your rows here, one row per line</label>
+      <textarea id="input" wrap="off" spellcheck="false" autocomplete="off" placeholder="Name,City,Email&#10;John Smith,New York,john@example.com&#10;John Smith,New York,john@example.com"></textarea>
+
+      <div class="row">
+        <button type="button" class="btn btn-quiet" id="sample">Load sample</button>
+        <input type="file" id="file" accept=".csv,.tsv,.txt,text/csv,text/plain">
+        <label for="file" class="btn btn-quiet">Upload CSV or TXT file</label>
+        <button type="button" class="btn btn-quiet" id="clear">Clear</button>
+      </div>
+
+      <fieldset>
+        <legend>How to compare rows</legend>
+        <label class="opt"><input type="checkbox" id="optCase" checked> Ignore upper and lower case</label>
+        <label class="opt"><input type="checkbox" id="optSpace" checked> Ignore extra spaces</label>
+        <label class="opt"><input type="checkbox" id="optEmpty" checked> Remove empty rows</label>
+      </fieldset>
+
+      <div class="row">
+        <button type="button" class="btn btn-main" id="run">Remove duplicates</button>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel" id="result" hidden aria-labelledby="result-title">
+      <h2 id="result-title">Your clean list</h2>
+      <p class="stats" id="stats"></p>
+
+      <label class="field" for="output">Clean rows</label>
+      <textarea id="output" wrap="off" readonly spellcheck="false"></textarea>
+      <div class="row">
+        <button type="button" class="btn btn-main" id="copy">Copy result</button>
+        <button type="button" class="btn btn-quiet" id="download">Download file</button>
+      </div>
+
+      <h3>What changed</h3>
+      <p class="note">Highlighted rows were removed. The first copy of each row is kept exactly as you typed it.</p>
+      <ul class="changes" id="changes"></ul>
+      <p class="note" id="changesNote" hidden></p>
+    </section>
+
+    <section class="panel help" id="help" hidden aria-labelledby="help-title">
+      <h2 id="help-title">Big or messy file?</h2>
+      <p>I clean Excel and Google Sheets data on Fiverr: duplicates, extra spaces, capital letters and date formats.</p>
+      <a class="btn btn-main" id="gigLink" href="#" target="_blank" rel="noopener">View my Fiverr gig</a>
+    </section>
+
+    <section class="panel" aria-labelledby="how-title">
+      <h2 id="how-title">How to remove duplicates</h2>
+      <ol class="steps">
+        <li>Copy the rows in Excel or Google Sheets, or upload a CSV or TXT file.</li>
+        <li>Paste them in the box and choose how to compare rows.</li>
+        <li>Click Remove duplicates, then copy the result or download it.</li>
+      </ol>
+
+      <h3>Questions</h3>
+      <details>
+        <summary>Which rows count as duplicates?</summary>
+        <p>Two rows are duplicates only when the whole row matches. "John Smith,New York" twice is a duplicate. "John Smith,New York" and "John Smith,Boston" are different rows, so both stay.</p>
+      </details>
+      <details>
+        <summary>Which copy is kept?</summary>
+        <p>The first one. Every later copy is removed, and the rows stay in their original order.</p>
+      </details>
+      <details>
+        <summary>Is my data uploaded anywhere?</summary>
+        <p>No. This page works inside your browser. Your rows are not sent to a server.</p>
+      </details>
+      <details>
+        <summary>Can I use an Excel file directly?</summary>
+        <p>Not yet. You can upload CSV and TXT files. For an Excel file, select the cells, copy them and paste them into the box. You can paste the result back into Excel or Google Sheets.</p>
+      </details>
+      <details>
+        <summary>How big can the file be?</summary>
+        <p>Files up to 20 MB can be loaded. Very large lists can be slow on a phone, so a computer works better for those.</p>
+      </details>
+    </section>
+
+    <p class="foot">DataFormatHub: free online data tools.</p>
+  </main>
+</div>
+
+<script>
+(function () {
+  // Paste your Fiverr gig link between the quotes. The "Big or messy file?" box stays hidden until you do.
+  var GIG_URL = "https://www.fiverr.com/gohelmukund87/clean-and-fix-your-messy-excel-or-google-sheets-data";
+
+  var $ = function (id) { return document.getElementById(id); };
+  var input = $("input"), output = $("output"), statusEl = $("status");
+  var uploadedName = "";
+
+  var SAMPLE = [
+    "Name,City,Email",
+    "John Smith,New York,john@example.com",
+    "john smith ,new york,JOHN@example.com",
+    "",
+    "Anna Lee,Boston,anna@example.com",
+    "Anna Lee,Boston,anna@example.com"
+  ].join("\n");
+
+  if (GIG_URL) {
+    $("gigLink").href = GIG_URL;
+    $("help").hidden = false;
+  }
+
+  function say(msg, isError) {
+    statusEl.textContent = msg;
+    statusEl.className = isError ? "error" : "";
+  }
+  function plural(n, one, many) { return n + " " + (n === 1 ? one : many); }
+
+  function makeKey(line, ignoreCase, ignoreSpace) {
+    var k = line;
+    if (ignoreSpace) {
+      k = k.replace(/\s*([,;\t|])\s*/g, "$1").replace(/\s+/g, " ").trim();
+    }
+    if (ignoreCase) k = k.toLowerCase();
+    return k;
+  }
+
+  function run() {
+    var raw = input.value;
+    if (!raw.trim()) {
+      say("Paste some rows or upload a file first.", true);
+      $("result").hidden = true;
+      return;
+    }
+    var lines = raw.split(/\r\n|\r|\n/);
+    if (lines.length && lines[lines.length - 1] === "") lines.pop();
+
+    var ignoreCase = $("optCase").checked;
+    var ignoreSpace = $("optSpace").checked;
+    var dropEmpty = $("optEmpty").checked;
+
+    var seen = new Map();
+    var kept = [], report = [];
+    var dupCount = 0, emptyCount = 0;
+
+    lines.forEach(function (line, i) {
+      var n = i + 1;
+      if (line.trim() === "") {
+        if (dropEmpty) {
+          emptyCount++;
+          report.push({ n: n, text: line, kind: "empty" });
+        } else {
+          kept.push(line);
+          report.push({ n: n, text: line, kind: "keep" });
+        }
+        return;
+      }
+      var key = makeKey(line, ignoreCase, ignoreSpace);
+      if (seen.has(key)) {
+        dupCount++;
+        report.push({ n: n, text: line, kind: "dup", first: seen.get(key) });
+      } else {
+        seen.set(key, n);
+        kept.push(line);
+        report.push({ n: n, text: line, kind: "keep" });
+      }
+    });
+
+    output.value = kept.join("\n");
+
+    var removed = dupCount + emptyCount;
+    var statsEl = $("stats");
+    statsEl.textContent = "";
+    var summary = plural(lines.length, "row", "rows") + " in, " + plural(kept.length, "row", "rows") + " out. ";
+    statsEl.appendChild(document.createTextNode(summary));
+    var mark = document.createElement("span");
+    var parts = [];
+    parts.push(plural(dupCount, "duplicate", "duplicates"));
+    if (emptyCount) parts.push(plural(emptyCount, "empty row", "empty rows"));
+    mark.textContent = removed === 0 ? "Nothing removed" : "Removed " + removed + " (" + parts.join(", ") + ")";
+    statsEl.appendChild(mark);
+
+    var list = $("changes");
+    list.textContent = "";
+    var LIMIT = 500;
+    report.slice(0, LIMIT).forEach(function (r) {
+      var li = document.createElement("li");
+      li.className = r.kind === "keep" ? "" : r.kind;
+      var num = document.createElement("span");
+      num.className = "n";
+      num.textContent = r.n;
+      var cell = document.createElement("span");
+      cell.className = "t";
+      var txt = document.createElement("span");
+      txt.className = "txt";
+      txt.textContent = r.kind === "empty" ? "(empty row)" : r.text;
+      cell.appendChild(txt);
+      if (r.kind === "dup") {
+        var tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = "Same as row " + r.first + ", removed";
+        cell.appendChild(tag);
+      } else if (r.kind === "empty") {
+        var tag2 = document.createElement("span");
+        tag2.className = "tag";
+        tag2.textContent = "Empty row, removed";
+        cell.appendChild(tag2);
+      }
+      li.appendChild(num);
+      li.appendChild(cell);
+      list.appendChild(li);
+    });
+    var noteEl = $("changesNote");
+    if (report.length > LIMIT) {
+      noteEl.hidden = false;
+      noteEl.textContent = "Showing the first " + LIMIT + " of " + report.length + " rows. The clean list above has everything.";
+    } else {
+      noteEl.hidden = true;
+    }
+
+    $("result").hidden = false;
+    say(removed === 0 ? "No duplicates found. Every row is already unique." : "Done. " + plural(removed, "row", "rows") + " removed.");
+    $("result").scrollIntoView({ block: "start" });
+  }
+
+  function copyResult() {
+    var text = output.value;
+    function done() { say("Copied to your clipboard."); }
+    function fallback() {
+      output.focus();
+      output.select();
+      output.setSelectionRange(0, text.length);
+      try { document.execCommand("copy"); done(); }
+      catch (e) { say("Copy did not work. Select the text in the box and copy it by hand.", true); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  function download() {
+    var name = "unique-rows.txt";
+    if (uploadedName) {
+      var m = uploadedName.match(/^(.*?)(\.[^.]+)?$/);
+      var ext = (m[2] || "").toLowerCase();
+      if (ext !== ".csv" && ext !== ".tsv" && ext !== ".txt") ext = ".txt";
+      name = (m[1] || "rows") + "-unique" + ext;
+    }
+    var blob = new Blob([output.value], { type: "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    say("Downloaded " + name + ".");
+  }
+
+  $("run").addEventListener("click", run);
+  $("copy").addEventListener("click", copyResult);
+  $("download").addEventListener("click", download);
+  $("sample").addEventListener("click", function () {
+    input.value = SAMPLE;
+    uploadedName = "";
+    say("Sample loaded. Click Remove duplicates.");
+  });
+  $("clear").addEventListener("click", function () {
+    input.value = "";
+    output.value = "";
+    uploadedName = "";
+    $("result").hidden = true;
+    say("");
+    input.focus();
+  });
+  $("file").addEventListener("change", function (e) {
+    var f = e.target.files && e.target.files[0];
+    if (!f) return;
+    if (f.size > 20 * 1024 * 1024) {
+      say("This file is over 20 MB. Please use a smaller file.", true);
+      e.target.value = "";
+      return;
+    }
+    var reader = new FileReader();
+    reader.onload = function () {
+      input.value = String(reader.result || "");
+      uploadedName = f.name;
+      say("Loaded " + f.name + ". Click Remove duplicates.");
+    };
+    reader.onerror = function () { say("Could not read this file. Try a CSV or TXT file.", true); };
+    reader.readAsText(f);
+    e.target.value = "";
+  });
+})();
+</script>
+</body>
+</html>
