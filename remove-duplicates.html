@@ -142,11 +142,18 @@
   .foot { color: var(--slate); font-size: 0.92rem; padding-top: 4px; }
 
   @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+
+  .tools { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 4px; }
+  .tools a { color: var(--ink); font-weight: 600; text-decoration: none; padding: 8px 0; border-bottom: 2px solid transparent; }
+  .tools a:hover { border-bottom-color: var(--line); }
+  .tools a[aria-current="page"] { border-bottom-color: var(--ink); }
+  .links a { color: var(--accent); font-weight: 600; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="site"><a href="/">DataFormatHub</a></header>
+  <header class="site"><a href="index.html">DataFormatHub</a></header>
+  <nav class="tools" aria-label="Tools"><a href="index.html">Home</a><a href="json-to-csv.html">JSON to CSV</a><a href="csv-to-json.html">CSV to JSON</a><a href="remove-duplicates.html" aria-current="page">Remove Duplicates</a><a href="trim-spaces-change-case.html">Fix Spaces &amp; Case</a></nav>
 
   <section class="hero">
     <h1>
@@ -237,7 +244,7 @@
       </details>
     </section>
 
-    <p class="foot">DataFormatHub: free online data tools.</p>
+    <p class="foot links">DataFormatHub: free online data tools. Also try <a href="trim-spaces-change-case.html">Fix spaces and case</a>.</p>
   </main>
 </div>
 

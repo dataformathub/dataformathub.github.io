@@ -152,11 +152,17 @@
   .changes .before { background: var(--mark); padding: 2px 6px; border-radius: 3px; text-decoration: line-through; text-decoration-color: var(--ink); overflow-wrap: anywhere; display: block; margin: 4px 0; }
   .changes .after { background: #DCFCE7; color: #14532D; padding: 2px 6px; border-radius: 3px; overflow-wrap: anywhere; display: block; }
   .links a { color: var(--accent); font-weight: 600; }
+
+  .tools { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 4px; }
+  .tools a { color: var(--ink); font-weight: 600; text-decoration: none; padding: 8px 0; border-bottom: 2px solid transparent; }
+  .tools a:hover { border-bottom-color: var(--line); }
+  .tools a[aria-current="page"] { border-bottom-color: var(--ink); }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="site"><a href="/">DataFormatHub</a></header>
+  <header class="site"><a href="index.html">DataFormatHub</a></header>
+  <nav class="tools" aria-label="Tools"><a href="index.html">Home</a><a href="json-to-csv.html">JSON to CSV</a><a href="csv-to-json.html">CSV to JSON</a><a href="remove-duplicates.html">Remove Duplicates</a><a href="trim-spaces-change-case.html" aria-current="page">Fix Spaces &amp; Case</a></nav>
 
   <section class="hero">
     <h1>
