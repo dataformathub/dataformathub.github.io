@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trim Spaces and Change Case Online – Free Tool | DataFormatHub</title>
+<meta name="description" content="Remove extra spaces and change text to UPPERCASE, lowercase, Title Case or Sentence case. Paste text or rows from Excel or Google Sheets. Free, and your data stays in your browser.">
+<style>
+  :root {
+    --sheet: #F4F6FA;
+    --grid: #E7EBF2;
+    --ink: #172033;
+    --slate: #55627A;
+    --accent: #2F44D4;
+    --mark: #FFE28A;
+    --paper: #FFFFFF;
+    --line: #CBD3E1;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background-color: var(--sheet);
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 32px 32px;
+    color: var(--ink);
+    font: 1rem/1.6 var(--sans);
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 18px 48px; }
+  .site { padding: 20px 0 8px; font-weight: 700; }
+  .site a { color: var(--ink); text-decoration: none; }
+  .site a:hover { text-decoration: underline; }
+
+  /* The one memorable element: the headline and its removed copy */
+  .hero { padding: 28px 0 24px; }
+  .hero h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: clamp(2.1rem, 8vw, 3.4rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 .line { display: block; }
+  .hero h1 .ghost {
+    display: inline-block;
+    margin-top: 6px;
+    background: var(--mark);
+    color: var(--slate);
+    text-decoration: line-through;
+    text-decoration-thickness: 3px;
+    text-decoration-color: var(--ink);
+  }
+  .hero p { margin: 18px 0 0; max-width: 56ch; color: var(--slate); font-size: 1.1rem; }
+
+  .panel {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--ink);
+    border-radius: 6px;
+    padding: 20px 18px;
+    margin-bottom: 20px;
+  }
+  .panel h2 { margin: 0 0 10px; font-family: var(--serif); font-size: 1.5rem; line-height: 1.2; }
+  .panel h3 { margin: 22px 0 6px; font-size: 1.05rem; }
+
+  label.field { display: block; font-weight: 600; margin-bottom: 6px; }
+  textarea {
+    display: block;
+    width: 100%;
+    min-height: 190px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #FCFDFE;
+    color: var(--ink);
+    font: 0.9rem/1.5 var(--mono);
+    white-space: pre;
+    overflow: auto;
+    resize: vertical;
+  }
+  textarea[readonly] { background: #F4F6FA; }
+
+  .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .btn {
+    min-height: 46px;
+    padding: 0 18px;
+    border-radius: 6px;
+    border: 1px solid var(--ink);
+    font: 600 1rem var(--sans);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .btn-main { background: var(--ink); color: #fff; }
+  .btn-main:hover { background: #26324d; }
+  .btn-quiet { background: var(--paper); color: var(--ink); border-color: var(--line); }
+  .btn-quiet:hover { border-color: var(--ink); }
+  input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  input[type="file"]:focus-visible + label.btn { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  fieldset { margin: 16px 0 0; padding: 0; border: 0; }
+  legend { padding: 0; font-weight: 600; }
+  .opt { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+  .opt input { width: 20px; height: 20px; accent-color: var(--ink); }
+
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  #status { margin: 14px 0 0; font-weight: 600; min-height: 1.6em; }
+  #status.error { color: #A12A1B; }
+
+  .stats { margin: 0 0 14px; font-size: 1.15rem; font-weight: 700; }
+  .stats span { background: var(--mark); padding: 1px 6px; border-radius: 3px; }
+
+  .changes { list-style: none; margin: 10px 0 0; padding: 0; border: 1px solid var(--line); border-radius: 6px; max-height: 340px; overflow: auto; }
+  .changes li { display: grid; grid-template-columns: 3.2rem 1fr; gap: 8px; padding: 6px 10px; border-bottom: 1px solid var(--grid); font: 0.88rem/1.5 var(--mono); }
+  .changes li:last-child { border-bottom: 0; }
+  .changes .n { color: var(--slate); text-align: right; }
+  .changes .t { overflow-wrap: anywhere; }
+  .changes li.dup { background: var(--mark); }
+  .changes li.dup .txt { text-decoration: line-through; text-decoration-color: var(--ink); }
+  .changes .tag { display: block; font: 0.8rem var(--sans); color: var(--ink); font-weight: 600; }
+  .changes li.empty { color: var(--slate); }
+  .note { color: var(--slate); font-size: 0.92rem; margin: 8px 0 0; }
+
+  .help { border-left: 4px solid var(--accent); }
+  .help p { margin: 0 0 14px; }
+
+  ol.steps { margin: 0; padding-left: 1.3rem; }
+  ol.steps li { margin-bottom: 6px; }
+  details { border-top: 1px solid var(--grid); padding: 12px 0; }
+  details:last-of-type { border-bottom: 1px solid var(--grid); }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { margin: 8px 0 0; color: var(--slate); max-width: 62ch; }
+  .foot { color: var(--slate); font-size: 0.92rem; padding-top: 4px; }
+
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+
+  select {
+    display: block; width: 100%; max-width: 360px; min-height: 46px; margin-top: 6px; padding: 0 12px;
+    border: 1px solid var(--line); border-radius: 6px; background: #FCFDFE; color: var(--ink); font: 1rem var(--sans);
+  }
+  .changes li.pair { display: block; padding: 8px 10px; }
+  .changes .pair .rowno { color: var(--slate); font-size: 0.8rem; font-family: var(--sans); }
+  .changes .before { background: var(--mark); padding: 2px 6px; border-radius: 3px; text-decoration: line-through; text-decoration-color: var(--ink); overflow-wrap: anywhere; display: block; margin: 4px 0; }
+  .changes .after { background: #DCFCE7; color: #14532D; padding: 2px 6px; border-radius: 3px; overflow-wrap: anywhere; display: block; }
+  .links a { color: var(--accent); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site"><a href="/">DataFormatHub</a></header>
+
+  <section class="hero">
+    <h1>
+      <span class="line">Fix spaces and case</span>
+      <span class="ghost" aria-hidden="true">·fIX··sPACES·aND·cASE</span>
+    </h1>
+    <p>Paste text or rows from Excel or Google Sheets. Remove extra spaces and switch to UPPERCASE, lowercase, Title Case or Sentence case.</p>
+  </section>
+
+  <main>
+    <section class="panel" aria-labelledby="tool-title">
+      <h2 id="tool-title">Your text</h2>
+
+      <label class="field" for="input">Paste your text here, one row per line</label>
+      <textarea id="input" wrap="off" spellcheck="false" autocomplete="off" placeholder="  john   smith  ,  NEW YORK&#10;ANNA  lee ,boston"></textarea>
+
+      <div class="row">
+        <button type="button" class="btn btn-quiet" id="sample">Load sample</button>
+        <input type="file" id="file" accept=".csv,.tsv,.txt,text/csv,text/plain">
+        <label for="file" class="btn btn-quiet">Upload CSV or TXT file</label>
+        <button type="button" class="btn btn-quiet" id="clear">Clear</button>
+      </div>
+
+      <fieldset>
+        <legend>Spaces</legend>
+        <label class="opt"><input type="checkbox" id="optTrim" checked> Trim spaces at the start and end of each line</label>
+        <label class="opt"><input type="checkbox" id="optCollapse" checked> Turn repeated spaces into one space</label>
+        <label class="opt"><input type="checkbox" id="optAround"> Remove spaces around commas, semicolons and tabs</label>
+        <label class="opt"><input type="checkbox" id="optEmpty"> Remove empty lines</label>
+      </fieldset>
+
+      <fieldset>
+        <legend><label for="caseSel">Letter case</label></legend>
+        <select id="caseSel">
+          <option value="keep">Keep as it is</option>
+          <option value="upper">UPPERCASE</option>
+          <option value="lower">lowercase</option>
+          <option value="title">Title Case</option>
+          <option value="sentence">Sentence case</option>
+        </select>
+      </fieldset>
+
+      <div class="row">
+        <button type="button" class="btn btn-main" id="run">Clean text</button>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel" id="result" hidden aria-labelledby="result-title">
+      <h2 id="result-title">Your clean text</h2>
+      <p class="stats" id="stats"></p>
+
+      <label class="field" for="output">Clean text</label>
+      <textarea id="output" wrap="off" readonly spellcheck="false"></textarea>
+      <div class="row">
+        <button type="button" class="btn btn-main" id="copy">Copy result</button>
+        <button type="button" class="btn btn-quiet" id="download">Download file</button>
+      </div>
+
+      <h3>What changed</h3>
+      <p class="note">Yellow is the old line, green is the new line. Dots (·) show extra spaces that were removed. Lines that did not change are not shown.</p>
+      <ul class="changes" id="changes"></ul>
+      <p class="note" id="changesNote" hidden></p>
+    </section>
+
+    <section class="panel help" id="help" hidden aria-labelledby="help-title">
+      <h2 id="help-title">Big or messy file?</h2>
+      <p>I clean Excel and Google Sheets data on Fiverr: duplicates, extra spaces, capital letters and date formats.</p>
+      <a class="btn btn-main" id="gigLink" href="#" target="_blank" rel="noopener">View my Fiverr gig</a>
+    </section>
+
+    <section class="panel" aria-labelledby="how-title">
+      <h2 id="how-title">How to fix spaces and case</h2>
+      <ol class="steps">
+        <li>Copy the cells in Excel or Google Sheets, or upload a CSV or TXT file.</li>
+        <li>Paste them in the box, then choose the space options and the letter case.</li>
+        <li>Click Clean text, then copy the result or download it.</li>
+      </ol>
+
+      <h3>Questions</h3>
+      <details>
+        <summary>What does Title Case do?</summary>
+        <p>It makes the first letter of every word a capital letter and all other letters small. "john smith" becomes "John Smith". Names like "McDonald" become "Mcdonald" and short codes like "NY" become "Ny", so check those after cleaning.</p>
+      </details>
+      <details>
+        <summary>Does it change anything except spaces and letters?</summary>
+        <p>No. Numbers, dates and words stay the same. Only spaces and the case of letters change.</p>
+      </details>
+      <details>
+        <summary>When should I use "Remove spaces around commas, semicolons and tabs"?</summary>
+        <p>Use it for CSV rows where every comma separates two cells, like "John Smith , New York". Leave it off if a cell has its own comma inside quotes, like "Smith, John", because the space after that comma would be removed too.</p>
+      </details>
+      <details>
+        <summary>Is my data uploaded anywhere?</summary>
+        <p>No. This page works inside your browser. Your text is not sent to a server.</p>
+      </details>
+      <details>
+        <summary>Can I use an Excel file directly?</summary>
+        <p>Not yet. You can upload CSV and TXT files. For an Excel file, select the cells, copy them and paste them into the box. You can paste the result back into Excel or Google Sheets.</p>
+      </details>
+      <details>
+        <summary>How big can the file be?</summary>
+        <p>Files up to 20 MB can be loaded. Very large lists can be slow on a phone, so a computer works better for those.</p>
+      </details>
+    </section>
+
+    <p class="foot links">DataFormatHub: free online data tools. Also try <a href="remove-duplicates.html">Remove duplicate rows</a>.</p>
+  </main>
+</div>
+
+<script>
+(function () {
+  // Your Fiverr gig link. The "Big or messy file?" box shows only when this is filled.
+  var GIG_URL = "https://www.fiverr.com/gohelmukund87/clean-and-fix-your-messy-excel-or-google-sheets-data";
+
+  var $ = function (id) { return document.getElementById(id); };
+  var input = $("input"), output = $("output"), statusEl = $("status");
+  var uploadedName = "";
+
+  var SAMPLE = [
+    "  john   smith  ,  NEW YORK ",
+    "ANNA  lee ,boston",
+    "",
+    "mark JONES,  chicago"
+  ].join("\n");
+
+  if (GIG_URL) {
+    $("gigLink").href = GIG_URL;
+    $("help").hidden = false;
+  }
+
+  function say(msg, isError) {
+    statusEl.textContent = msg;
+    statusEl.className = isError ? "error" : "";
+  }
+  function plural(n, one, many) { return n + " " + (n === 1 ? one : many); }
+
+  function toTitle(s) {
+    return s.toLowerCase().replace(/(^|[^\p{L}\p{N}'\u2019])(\p{L})/gu, function (m, a, b) { return a + b.toUpperCase(); });
+  }
+  function toSentence(s) {
+    return s.toLowerCase().replace(/(^\s*|[.!?]\s+)(\p{L})/gu, function (m, a, b) { return a + b.toUpperCase(); });
+  }
+
+  function clean(line, o) {
+    var s = line;
+    if (o.around) s = s.replace(/[ \u00a0]*([,;\t])[ \u00a0]*/g, "$1");
+    if (o.collapse) s = s.replace(/[ \u00a0]{2,}/g, " ");
+    if (o.trim) s = s.replace(/^[ \u00a0]+|[ \u00a0]+$/g, "");
+    if (o.letters === "upper") s = s.toUpperCase();
+    else if (o.letters === "lower") s = s.toLowerCase();
+    else if (o.letters === "title") s = toTitle(s);
+    else if (o.letters === "sentence") s = toSentence(s);
+    return s;
+  }
+
+  function showSpaces(s) {
+    return s.replace(/^ +| +$| {2,}/g, function (m) { return "\u00b7".repeat(m.length); });
+  }
+
+  function run() {
+    var raw = input.value;
+    if (!raw.trim()) {
+      say("Paste some text or upload a file first.", true);
+      $("result").hidden = true;
+      return;
+    }
+    var lines = raw.split(/\r\n|\r|\n/);
+    if (lines.length && lines[lines.length - 1] === "") lines.pop();
+
+    var o = {
+      trim: $("optTrim").checked,
+      collapse: $("optCollapse").checked,
+      around: $("optAround").checked,
+      empty: $("optEmpty").checked,
+      letters: $("caseSel").value
+    };
+
+    var out = [], changes = [], changed = 0;
+    lines.forEach(function (line, i) {
+      var n = i + 1;
+      var res = clean(line, o);
+      if (o.empty && res.trim() === "") {
+        if (line !== "" ) { /* line had only spaces */ }
+        changed++;
+        changes.push({ n: n, before: line, after: null });
+        return;
+      }
+      out.push(res);
+      if (res !== line) {
+        changed++;
+        changes.push({ n: n, before: line, after: res });
+      }
+    });
+
+    output.value = out.join("\n");
+
+    var statsEl = $("stats");
+    statsEl.textContent = plural(lines.length, "line", "lines") + " in, " + plural(out.length, "line", "lines") + " out. ";
+    var mark = document.createElement("span");
+    mark.textContent = changed === 0 ? "Nothing to change" : plural(changed, "line", "lines") + " changed";
+    statsEl.appendChild(mark);
+
+    var list = $("changes");
+    list.textContent = "";
+    var LIMIT = 300;
+    changes.slice(0, LIMIT).forEach(function (c) {
+      var li = document.createElement("li");
+      li.className = "pair";
+      var no = document.createElement("span");
+      no.className = "rowno";
+      no.textContent = "Line " + c.n;
+      var b = document.createElement("span");
+      b.className = "before";
+      b.textContent = c.before === "" ? "(empty line)" : showSpaces(c.before);
+      li.appendChild(no);
+      li.appendChild(b);
+      var a = document.createElement("span");
+      a.className = "after";
+      a.textContent = c.after === null ? "Removed" : (c.after === "" ? "(empty line)" : c.after);
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+    if (!changes.length) {
+      var li0 = document.createElement("li");
+      li0.className = "pair";
+      li0.textContent = "No line needed a change.";
+      list.appendChild(li0);
+    }
+    var noteEl = $("changesNote");
+    if (changes.length > LIMIT) {
+      noteEl.hidden = false;
+      noteEl.textContent = "Showing the first " + LIMIT + " of " + changes.length + " changed lines. The clean text above has everything.";
+    } else {
+      noteEl.hidden = true;
+    }
+
+    $("result").hidden = false;
+    say(changed === 0 ? "Your text is already clean." : "Done. " + plural(changed, "line", "lines") + " changed.");
+    $("result").scrollIntoView({ block: "start" });
+  }
+
+  function copyResult() {
+    var text = output.value;
+    function done() { say("Copied to your clipboard."); }
+    function fallback() {
+      output.focus();
+      output.select();
+      output.setSelectionRange(0, text.length);
+      try { document.execCommand("copy"); done(); }
+      catch (e) { say("Copy did not work. Select the text in the box and copy it by hand.", true); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  function download() {
+    var name = "clean-text.txt";
+    if (uploadedName) {
+      var m = uploadedName.match(/^(.*?)(\.[^.]+)?$/);
+      var ext = (m[2] || "").toLowerCase();
+      if (ext !== ".csv" && ext !== ".tsv" && ext !== ".txt") ext = ".txt";
+      name = (m[1] || "text") + "-clean" + ext;
+    }
+    var blob = new Blob([output.value], { type: "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    say("Downloaded " + name + ".");
+  }
+
+  $("run").addEventListener("click", run);
+  $("copy").addEventListener("click", copyResult);
+  $("download").addEventListener("click", download);
+  $("sample").addEventListener("click", function () {
+    input.value = SAMPLE;
+    uploadedName = "";
+    $("optTrim").checked = true;
+    $("optCollapse").checked = true;
+    $("optAround").checked = true;
+    $("optEmpty").checked = true;
+    $("caseSel").value = "title";
+    say("Sample loaded with Title Case. Click Clean text.");
+  });
+  $("clear").addEventListener("click", function () {
+    input.value = "";
+    output.value = "";
+    uploadedName = "";
+    $("result").hidden = true;
+    say("");
+    input.focus();
+  });
+  $("file").addEventListener("change", function (e) {
+    var f = e.target.files && e.target.files[0];
+    if (!f) return;
+    if (f.size > 20 * 1024 * 1024) {
+      say("This file is over 20 MB. Please use a smaller file.", true);
+      e.target.value = "";
+      return;
+    }
+    var reader = new FileReader();
+    reader.onload = function () {
+      input.value = String(reader.result || "");
+      uploadedName = f.name;
+      say("Loaded " + f.name + ". Click Clean text.");
+    };
+    reader.onerror = function () { say("Could not read this file. Try a CSV or TXT file.", true); };
+    reader.readAsText(f);
+    e.target.value = "";
+  });
+})();
+</script>
+</body>
+</html>
