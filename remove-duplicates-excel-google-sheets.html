@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>How to Remove Duplicates in Excel and Google Sheets (4 Easy Ways) | DataFormatHub</title>
+<meta name="description" content="Step-by-step ways to remove duplicate rows in Excel and Google Sheets: the built-in tools, the UNIQUE formula and a free online tool. Includes why duplicates get missed and how to fix it." />
+<link rel="canonical" href="https://dataformathub.github.io/remove-duplicates-excel-google-sheets.html">
+<meta property="og:type" content="article"><meta property="og:site_name" content="DataFormatHub"><meta property="og:title" content="How to Remove Duplicates in Excel and Google Sheets (4 Easy Ways)"><meta property="og:description" content="Step-by-step ways to remove duplicate rows in Excel and Google Sheets, and why duplicates sometimes get missed."><meta property="og:url" content="https://dataformathub.github.io/remove-duplicates-excel-google-sheets.html">
+<link rel="stylesheet" href="style.css">
+<style>nav.top{flex-wrap:wrap}</style>
+</head>
+<body>
+<header><h1><a href="index.html">DataFormatHub</a></h1><p>Free &amp; Private Data Tools — Runs 100% in Your Browser</p></header>
+<nav class="top" aria-label="Tools"><a href="index.html">Home</a><a href="json-to-csv.html">JSON to CSV</a><a href="csv-to-json.html">CSV to JSON</a><a href="remove-duplicates.html">Remove Duplicates</a><a href="trim-spaces-change-case.html">Fix Spaces &amp; Case</a></nav>
+<main class="container">
+
+<section class="info-section">
+<h2>How to Remove Duplicates in Excel and Google Sheets</h2>
+<p>Duplicate rows creep into spreadsheets when you combine lists, import exports from different systems or copy the same data twice. They inflate totals, send the same email twice and break lookups. This guide shows four ways to remove them, with the exact menu steps, and explains the small details that make a spreadsheet miss duplicates you can see with your own eyes.</p>
+</section>
+
+<section class="info-section">
+<h2>Before you start</h2>
+<ul>
+<li><strong>Work on a copy.</strong> Removing duplicates deletes rows. In Excel you can undo with Ctrl+Z, but a copy of the original range on another sheet is safer.</li>
+<li><strong>Check for hidden differences.</strong> "John Smith" and "John Smith " (with an extra space at the end) look the same but are different values. Remove extra spaces first with our <a href="trim-spaces-change-case.html">Fix Spaces and Case tool</a>, with the TRIM function in Excel, or with Data &rarr; Data cleanup &rarr; Trim whitespace in Google Sheets.</li>
+<li><strong>Decide what makes a row a duplicate.</strong> Is it a duplicate only when every column matches, or when just some columns match, such as Name and Email? Both Excel and Google Sheets let you choose the columns.</li>
+</ul>
+</section>
+
+<section class="info-section">
+<h2>Method 1: Remove duplicates in Excel</h2>
+<ol>
+<li>Click any cell inside your data, or select the range.</li>
+<li>On the <strong>Data</strong> tab, click <strong>Remove Duplicates</strong> (in the Data Tools group).</li>
+<li>If your first row holds titles, tick <strong>My data has headers</strong>.</li>
+<li>Tick the columns that define a duplicate. If you tick only Name and Email, rows with the same name and email count as duplicates even when the city is different, and the whole row is removed.</li>
+<li>Click <strong>OK</strong>. Excel shows how many duplicate values were removed and how many unique values remain.</li>
+</ol>
+<p>Excel keeps the first row it finds and deletes the later copies. It compares what appears in the cell, so the same date shown as "3/8/2006" in one cell and "Mar 8, 2006" in another counts as two different values. Excel also cannot remove duplicates from data that has outlines or subtotals. Remove those first.</p>
+</section>
+
+<section class="info-section">
+<h2>Method 2: Remove duplicates in Google Sheets</h2>
+<ol>
+<li>Select your data range, or click one cell inside it.</li>
+<li>Click <strong>Data</strong> &rarr; <strong>Data cleanup</strong> &rarr; <strong>Remove duplicates</strong>.</li>
+<li>Tick <strong>Data has header row</strong> if the first row holds titles.</li>
+<li>Choose the columns to compare.</li>
+<li>Click <strong>Remove duplicates</strong>. Google Sheets tells you how many duplicate rows it removed.</li>
+</ol>
+<p>Google Sheets treats cells with the same value as duplicates even when the letter case, formatting or formulas are different. So "john@example.com" and "JOHN@example.com" count as the same email. If you select a single cell, Sheets checks the whole range around it.</p>
+</section>
+
+<section class="info-section">
+<h2>Method 3: Use the UNIQUE formula and keep your original data</h2>
+<p>If you do not want to delete anything, list the unique rows in an empty area instead. Click an empty cell, type <code>=UNIQUE(A1:C100)</code> and press Enter. Change the range to match your data. Each unique row is listed once and your original data stays untouched.</p>
+<p>UNIQUE works in Google Sheets and in Excel for Microsoft 365 and Excel 2021 or newer. Older versions of Excel do not have it. If you need plain values, copy the result and use Paste special &rarr; Values only.</p>
+</section>
+
+<section class="info-section">
+<h2>Method 4: Use a free online tool</h2>
+<p>If you only have a phone, or your rows are in a CSV or text file, use our free <a href="remove-duplicates.html">Remove Duplicate Rows tool</a>. Copy the rows from your sheet, paste them into the box, choose whether to ignore upper and lower case and extra spaces, and click Remove duplicates. The "What changed" list highlights every row that was removed, so you can check the result before you copy it back. It runs in your browser, so your rows are not sent to a server.</p>
+</section>
+
+<section class="info-section">
+<h2>See the duplicates before you delete them</h2>
+<ul>
+<li><strong>Excel:</strong> select the cells, then Home &rarr; Conditional Formatting &rarr; Highlight Cells Rules &rarr; Duplicate Values.</li>
+<li><strong>Google Sheets:</strong> select the column, then Format &rarr; Conditional formatting. Under "Format cells if", choose "Custom formula is" and enter <code>=COUNTIF($A:$A,A1)&gt;1</code> for column A.</li>
+</ul>
+<p>Highlighted cells are the repeated values. Look at a few of them first, then decide what to delete.</p>
+</section>
+
+<section class="info-section">
+<h2>Why duplicates get missed</h2>
+<ul>
+<li><strong>Extra spaces.</strong> A space at the start or end makes two identical-looking values different. Trim spaces first.</li>
+<li><strong>Different spelling.</strong> "NY" and "New York" are different values. Make them match before you remove duplicates.</li>
+<li><strong>Different formats.</strong> In Excel the same date shown in two formats counts as two values. Use one format for the whole column.</li>
+<li><strong>Wrong columns selected.</strong> If you tick every column, one different cell makes a row unique. If you tick too few, you may delete rows that are not really duplicates.</li>
+</ul>
+</section>
+
+<section class="info-section">
+<h2>Big or messy file?</h2>
+<p>If your file is large or has many problems at once, such as duplicates, extra spaces, mixed capital letters and different date formats, I can clean it for you. I do this on Fiverr. <a href="https://www.fiverr.com/gohelmukund87/clean-and-fix-your-messy-excel-or-google-sheets-data" target="_blank" rel="noopener">View my Fiverr gig</a>.</p>
+</section>
+
+<section class="info-section">
+<h2>Questions</h2>
+<h3>Does Excel keep the first or the last duplicate?</h3>
+<p>Excel keeps the first one it finds and removes the later copies.</p>
+<h3>Can I undo removing duplicates?</h3>
+<p>Yes, right after you remove them. In Excel press Ctrl+Z. Keeping a copy of the original data is still the safest choice.</p>
+<h3>Is the online tool free?</h3>
+<p>Yes. It is free, needs no sign-up and works in your browser.</p>
+<p>For more spreadsheet problems, read <a href="guide.html">Common CSV Mistakes in Excel (and how to fix them)</a>.</p>
+</section>
+
+</main>
+<footer><p><a href="guide.html">CSV Mistakes Guide</a> | <a href="faq.html">FAQ</a> | <a href="about.html">About</a> | <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms</a> | <a href="contact.html">Contact</a></p><p>&copy; <span id="year"></span> DataFormatHub. All rights reserved.</p></footer>
+<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+
+</body>
+</html>
